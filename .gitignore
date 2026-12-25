@@ -1,0 +1,5 @@
+/build/
+/runs/
+/research/k35/build/
+__pycache__/
+.DS_Store

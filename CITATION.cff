@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite this software and its catalog, identifying the release or commit you used."
+type: software
+license: Apache-2.0
+title: "Four fourth powers through 20 million"
+authors:
+  - family-names: "Mićić"
+    given-names: "Nenad"
+    orcid: "https://orcid.org/0009-0005-6816-8621"
+abstract: >-
+  Native CPU and CUDA implementations for finding primitive positive
+  solutions of a^4 + b^4 + c^4 + d^4 = e^4. The catalog contains 92,026
+  unordered solutions at 91,423 distinct targets e up to 20,000,000.
+  The software includes tools for verifying the catalog and replaying GPU
+  results on a CPU, and computational evidence on quartic balance-gap
+  record heights.
+keywords:
+  - computational number theory
+  - Diophantine equations
+  - sums of fourth powers
+  - CUDA
+  - OpenMP
