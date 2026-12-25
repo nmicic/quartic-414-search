@@ -4,6 +4,8 @@
 
 Nenad Mićić · [ORCID 0009-0005-6816-8621](https://orcid.org/0009-0005-6816-8621) · [Citation](CITATION.cff)
 
+[Zenodo v1.0.0 · DOI: 10.5281/zenodo.25642429](https://doi.org/10.5281/zenodo.25642429)
+
 The search found **92,026 primitive positive solutions at 91,423 distinct targets** to
 
 $$

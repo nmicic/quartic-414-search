@@ -7,6 +7,10 @@ authors:
   - family-names: "Mićić"
     given-names: "Nenad"
     orcid: "https://orcid.org/0009-0005-6816-8621"
+repository-code: "https://github.com/nmicic/quartic-414-search"
+version: "1.0.0"
+date-released: "2026-12-25"
+doi: "10.5281/zenodo.25642429"
 abstract: >-
   Native CPU and CUDA implementations for finding primitive positive
   solutions of a^4 + b^4 + c^4 + d^4 = e^4. The catalog contains 92,026
