@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Power splits · Four like powers</title>
+  <meta name="description" content="Follow the branches of an equation and see how the total stays the same.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="snapshots.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="diagram.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand">
+      <svg viewBox="0 0 42 38" width="38" height="36" aria-hidden="true">
+        <path d="M21 7v5C21 22 4 14 4 27M21 7v5c0 10 17 2 17 15M21 8v5c0 8-6 7-6 14m6-19v5c0 8 6 7 6 14" stroke="currentColor" fill="none" stroke-width="2.4"/>
+        <g fill="currentColor"><circle cx="21" cy="6" r="5.6"/><circle cx="4" cy="30" r="3.8"/><circle cx="15" cy="30" r="3.8"/><circle cx="27" cy="30" r="3.8"/><circle cx="38" cy="30" r="3.8"/></g>
+      </svg>
+      <h1>Power splits</h1>
+    </div>
+    <div class="settings">
+      <div class="pchoose"><span>Exponent</span><div class="seg" role="group" aria-label="Exponent" id="powers">
+        <button data-p="2" aria-label="Squares">2</button><button data-p="3" aria-label="Cubes">3</button><button data-p="4" aria-label="Fourth powers">4</button><button data-p="5" aria-label="Fifth powers">5</button>
+      </div></div>
+      <label class="picker source"><i data-icon="database"></i><select id="snapshot" aria-label="Data snapshot"></select><i data-icon="down"></i></label>
+    </div>
+    <button id="help" class="plain" aria-label="How it works"><i data-icon="info"></i><span>How it works</span></button>
+  </header>
+  <div class="layout">
+    <button id="shade" hidden tabindex="-1" aria-label="Close example list"></button>
+    <aside id="shelf" aria-label="Example library">
+      <div class="row shelfTop"><h2>Examples</h2>
+        <label class="picker filters"><i data-icon="filter"></i><select id="filter" aria-label="Filter examples"></select><i data-icon="down"></i></label>
+        <button class="mobile iconBtn" id="hide" aria-label="Close examples"><i data-icon="x"></i></button>
+      </div>
+      <div id="examples" aria-label="Choose a root"></div>
+      <div class="shelfBase">
+        <button id="build"><i data-icon="build"></i>Build a tree<i data-icon="right"></i></button>
+        <button id="stats" aria-label="Snapshot details and depth distribution"></button>
+      </div>
+    </aside>
+    <main>
+      <div class="row context">
+        <button id="browse" class="mobile"><i data-icon="list"></i>Examples</button>
+        <nav id="crumbs" aria-label="Path from the original root"></nav>
+        <div class="row identity">
+          <button id="choice" class="chip" hidden aria-haspopup="dialog"></button>
+          <button id="reduce" class="chip" hidden aria-pressed="false"></button>
+          <button id="gcd" title="Check the common factor" aria-haspopup="dialog"></button>
+        </div>
+      </div>
+      <section id="hero" aria-label="Selected identity">
+        <div id="equation" class="math"></div>
+        <p id="guide"></p>
+      </section>
+      <section id="workspace" aria-label="Interactive diagram">
+        <div class="row toolbar">
+          <div class="seg viewMode" role="group" aria-label="Diagram mode">
+            <button data-mode="tree"><i data-icon="tree"></i>Tree</button>
+            <button data-mode="shared"><i data-icon="merge"></i>Shared nodes</button>
+          </div>
+          <span id="hubCount" hidden></span>
+          <div class="row tools">
+            <button id="undo" aria-label="Previous step" title="Previous step (Ctrl or ⌘ Z)"><i data-icon="undo"></i><span>Previous</span></button>
+            <button id="collapse" aria-label="Collapse all" title="Collapse all"><i data-icon="collapse"></i><span>Collapse</span></button>
+            <button id="reset" aria-label="Reset example" title="Reset example"><i data-icon="reset"></i><span>Reset</span></button>
+          </div>
+        </div>
+        <div id="viewport" tabindex="0" role="group" aria-label="Power diagram. Drag to pan, use arrow keys to move, plus and minus to zoom, or F to fit.">
+          <div id="graph"></div>
+        </div>
+        <div class="row lower">
+          <div id="actions" class="row"></div>
+          <div class="row zoom" role="group" aria-label="Diagram size">
+            <button id="zoomOut" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button>
+            <button id="percent" aria-label="Actual size" title="Actual size">100%</button>
+            <button id="zoomIn" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button>
+            <button id="fit" aria-label="Fit diagram" title="Fit diagram (F)"><i data-icon="fit"></i><span>Fit</span></button>
+          </div>
+        </div>
+      </section>
+      <button id="totals" aria-haspopup="dialog"></button>
+      <div class="row foot"><button id="scope"></button>
+        <div class="row mathLinks">
+          <button id="shape" class="link" aria-haspopup="dialog">Quaternion <i data-icon="right"></i></button>
+          <button id="arithmetic" class="link">Show calculation <i data-icon="right"></i></button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div id="announcement" class="sr" role="status"></div>
+  <div id="notice" role="alert" hidden></div>
+  <dialog id="detail" aria-labelledby="heading">
+    <div class="row modalHead"><h2 id="heading"></h2><button class="iconBtn" id="close" aria-label="Close"><i data-icon="x"></i></button></div>
+    <div id="content"></div>
+  </dialog>
+  <noscript>Enable JavaScript to check the identities and interact with this diagram.</noscript>
+</body>
+</html>

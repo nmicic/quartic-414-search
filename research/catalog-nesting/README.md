@@ -1,5 +1,10 @@
 # Nesting positive fourth-power splits
 
+[Power splits: interactive viewer](viz/README.md) · [Offline HTML](viz/index.html)
+
+The viewer includes a separate nonnegative data set with zero terms.
+The census below uses **positive roots only**.
+
 **Can all four children split?** Yes, even with a primitive top and
 16 distinct leaves: [a constructive proof of infinitely many](PROOF.md)
 uses the extension's 11,723,519 seed. Those tops exceed 20M. The proof
