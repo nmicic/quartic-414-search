@@ -1,5 +1,7 @@
 # Four fourth powers through 20 million
 
+**Interactive Power splits:** [Explore the catalog](https://nmicic.github.io/quartic-414-search/research/catalog-nesting/viz/index.html) · [Symbolic families](https://nmicic.github.io/quartic-414-search/research/catalog-nesting/viz/index.html#families)
+
 [CPU search](src/cpu/) · [CUDA search](src/cuda/) · [20M catalog](data/primitive-20m.csv) · [Reproduce the search](SEARCH.md) · [P-0088](p0088/README.md)
 
 Nenad Mićić · [ORCID 0009-0005-6816-8621](https://orcid.org/0009-0005-6816-8621) · [Citation](CITATION.cff)

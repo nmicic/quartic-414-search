@@ -517,7 +517,7 @@ document.addEventListener("click",ev=>{
   }
 });
 document.addEventListener("keydown",ev=>{
-  if($("detail").open)return;
+  if($("detail").open||$("catalog").hidden)return;
   if(document.body.classList.contains("browsing")){
     if(ev.key==="Escape")dismissShelf();
     return;

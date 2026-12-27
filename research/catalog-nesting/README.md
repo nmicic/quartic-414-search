@@ -1,9 +1,18 @@
 # Nesting positive fourth-power splits
 
-[Power splits: interactive viewer](viz/README.md) · [Offline HTML](viz/index.html)
+**Power splits:** [Explore the catalog](https://nmicic.github.io/quartic-414-search/research/catalog-nesting/viz/index.html) · [Symbolic families](https://nmicic.github.io/quartic-414-search/research/catalog-nesting/viz/index.html#families) · [Offline use and tests](viz/README.md)
 
-The viewer includes a separate nonnegative data set with zero terms.
-The census below uses **positive roots only**.
+The catalog view includes a separate nonnegative data set with zero terms.
+The census below and the symbolic constructions use **positive roots only**.
+
+**How many sums can one target support?** In one ordered construction
+all 117 nodes have distinct values. Starting with the same four children,
+there are **5,679,496 distinct decompositions** obtained by choosing
+where to stop, with 4, 7, 10, ..., 88 leaves. Exactly 806,676 have 52 leaves.
+These counts concern one tree, not the number of primitive rows at a target.
+The [construction and finite checks](FAMILIES.md) also give a separate
+argument for every fixed leaf count of the form 4 + 3m. The target may
+depend on m. None of these symbolic tops is added to the catalog.
 
 **Can all four children split?** Yes, even with a primitive top and
 16 distinct leaves: [a constructive proof of infinitely many](PROOF.md)

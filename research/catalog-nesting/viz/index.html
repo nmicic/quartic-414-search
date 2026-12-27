@@ -7,10 +7,14 @@
   <meta name="description" content="Follow the branches of an equation and see how the total stays the same.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="families.css">
   <script defer src="snapshots.js"></script>
   <script defer src="model.js"></script>
   <script defer src="diagram.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="families.js"></script>
+  <script defer src="certificates.js"></script>
+  <script defer src="family-view.js"></script>
 </head>
 <body>
   <header class="mast">
@@ -21,6 +25,10 @@
       </svg>
       <h1>Power splits</h1>
     </div>
+    <nav class="seg books" aria-label="Power splits views">
+      <a href="#catalog" aria-current="page">Catalog</a>
+      <a href="#families">Symbolic families</a>
+    </nav>
     <div class="settings">
       <div class="pchoose"><span>Exponent</span><div class="seg" role="group" aria-label="Exponent" id="powers">
         <button data-p="2" aria-label="Squares">2</button><button data-p="3" aria-label="Cubes">3</button><button data-p="4" aria-label="Fourth powers">4</button><button data-p="5" aria-label="Fifth powers">5</button>
@@ -29,7 +37,7 @@
     </div>
     <button id="help" class="plain" aria-label="How it works"><i data-icon="info"></i><span>How it works</span></button>
   </header>
-  <div class="layout">
+  <div class="layout" id="catalog">
     <button id="shade" hidden tabindex="-1" aria-label="Close example list"></button>
     <aside id="shelf" aria-label="Example library">
       <div class="row shelfTop"><h2>Examples</h2>
@@ -91,6 +99,49 @@
       </div>
     </main>
   </div>
+  <section id="families" class="layout" hidden aria-label="Symbolic fourth-power families">
+    <aside id="familyShelf">
+      <h2>Constructions</h2>
+      <div id="plans" role="group" aria-label="Construction"></div>
+      <div id="extension" hidden>
+        <label for="extra">Extra splits (m) <output id="extraCount" for="extra"></output></label>
+        <input type="range" min="0" max="24" value="4" id="extra">
+      </div>
+      <div class="study">
+        <h3>One target, many sums</h3>
+        <p id="classNote"></p>
+        <p>These are symbolic positive integers, not rows in the 20M catalog.</p>
+        <button class="link" id="why">Why distinct? <i data-icon="right"></i></button>
+      </div>
+    </aside>
+    <main>
+      <div class="row context">
+        <h2 id="familyTitle"></h2>
+        <button class="link" id="evidence">Certificate <i data-icon="right"></i></button>
+      </div>
+      <div id="familyEquation" class="math">e⁴ = x₁⁴ + x₂⁴ + x₃⁴ + x₄⁴</div>
+      <div id="familyStats" aria-live="polite"></div>
+      <section id="familyDiagram" aria-label="Symbolic tree">
+        <div class="row toolbar">
+          <div class="seg viewMode" id="branches" role="group" aria-label="Branch view"></div>
+          <div class="tools row">
+            <button id="enlarge" title="Enlarge diagram" aria-label="Enlarge diagram" aria-pressed="false"></button>
+            <button id="familyUndo" aria-label="Previous step" title="Previous step"><i data-icon="undo"></i><span>Previous</span></button>
+            <button id="familyCollapse" aria-label="Return to four leaves" title="Return to four leaves"><i data-icon="collapse"></i><span>Collapse</span></button>
+            <button id="familyFull" aria-label="Expand all" title="Expand all"><i data-icon="reset"></i><span>Expand all</span></button>
+          </div>
+        </div>
+        <div id="treeScroll"><svg id="symbolTree" aria-label="Fourth-power split tree" role="group"></svg></div>
+        <div id="symbolDetail">
+          <div><h3 id="focusName"></h3><div id="focusExpr"></div><div id="focusRule"></div></div>
+          <button class="cta" id="fold"></button>
+        </div>
+      </section>
+      <div class="row distHead"><h3>Decompositions by leaf count</h3><button class="link" id="countMath">Calculation <i data-icon="right"></i></button></div>
+      <div id="spectrum" role="group" aria-label="Select a leaf count"></div>
+      <div id="spectrumText"></div>
+    </main>
+  </section>
   <div id="announcement" class="sr" role="status"></div>
   <div id="notice" role="alert" hidden></div>
   <dialog id="detail" aria-labelledby="heading">

@@ -1,0 +1,113 @@
+/* Symbolic trees have their own layout and never enter the catalog model. */
+.books{flex:none}
+.books a{padding:6px 12px;color:var(--muted);font-size:14px;font-weight:550;border-radius:6px;text-decoration:none}
+.books a[aria-current]{background:white;box-shadow:0 1px 3px #16224925;color:var(--blue)}
+.books a:hover{color:var(--blue)}
+.mast{gap:16px}
+.settings{margin-left:auto;gap:14px}
+#families{min-height:calc(100dvh - 72px)}
+#familyShelf{background:var(--paper);border-right:1px solid var(--edge);padding:26px 15px}
+#familyShelf h2{padding:0 8px}
+#plans{display:grid;gap:5px;margin:16px 0}
+#plans button{min-height:45px;padding:8px 10px;text-align:left;justify-content:space-between;font-size:14px;color:#3b4a63;border-radius:8px}
+#plans button:hover{background:#ebeff7}
+#plans button[aria-pressed=true]{background:#e2e9ff;color:#2d48bf;font-weight:600}
+#plans b{font:550 13px var(--mono);flex:none}
+#extension,.study{padding:16px 8px;border-top:1px solid var(--edge);font-size:14px}
+#extension label{display:flex;justify-content:space-between;font-weight:550}
+#extension input{margin:12px 0 0;width:100%;accent-color:var(--blue)}
+.study p{margin:10px 0;color:var(--muted)}
+#familyTitle{font-size:16px;font-weight:550;color:var(--muted)}
+#familyEquation{font-size:36px;margin:5px 0 14px;line-height:1.3}
+#familyStats{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 19px}
+#familyStats>div{border-left:1px solid var(--edge);padding-left:17px}
+#familyStats>div:first-child{padding-left:0;border-left:none}
+#familyStats span{font-size:13px;font-weight:510;color:var(--muted)}
+#familyStats b{display:block;color:var(--ink);font-size:22px;font-weight:630;line-height:1.4}
+#familyStats>div:first-child b{color:var(--blue)}
+#familyStats>div:last-child b{color:var(--teal)}
+#familyDiagram{border:1px solid var(--edge);border-radius:8px;overflow:hidden;background:#fcfdff}
+#branches button{padding:0 9px}
+#treeScroll{overflow:auto;max-height:clamp(300px,49vh,540px);margin:7px 0;background:radial-gradient(#dbe2ef .85px,transparent 1.1px) center/18px 18px;scrollbar-width:thin}
+#symbolTree{margin:auto;min-height:155px}
+#symbolTree text{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#symbolTree g{cursor:pointer;outline:none}
+#symbolTree .ring,#symbolTree .labelRing{fill:transparent;stroke:none}
+#symbolTree g:is(:hover,:focus-visible,[aria-pressed=true]) :is(.ring,.labelRing){stroke:currentColor;stroke-width:1.6}
+#symbolTree g:has(.labelRing) .ring{display:none}
+#symbolDetail{background:white;border-top:1px solid var(--edge);padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:101px}
+#symbolDetail h3{font-size:13px;color:var(--muted)}
+#symbolDetail>div{min-width:0;overflow-wrap:anywhere}
+#focusExpr{font:19px/1.5 var(--book)}
+#focusRule,#spectrumText{font-size:13px;color:var(--muted)}
+#fold{flex:none}
+.distHead{margin:18px 0 8px;justify-content:space-between;gap:10px}
+#spectrum{display:flex;align-items:stretch;gap:2px;padding:2px 0 20px}
+#spectrum button{height:64px;flex:1;min-width:0;position:relative;display:flex;align-items:flex-end;border-bottom:1px solid var(--edge)}
+#spectrum small{position:absolute;top:100%;font-size:11px;color:var(--muted)}
+#spectrum button:first-child small{left:0}
+#spectrum button:last-child small{right:0}
+#spectrum button:focus-visible{outline-offset:-2px}
+#spectrum i{display:block;width:100%;background:#a7b6ec;border-radius:3px 3px 0 0}
+#spectrum button:hover i{background:#617ee1}
+#spectrum [aria-pressed=true] i{background:var(--teal);min-height:6px}
+#spectrum [aria-pressed=true]{background:#eaf6f3}
+#spectrumText{margin:4px 0 8px}
+#proofLog{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 var(--mono)}
+#replay{margin-top:13px}
+@media(min-width:901px) and (max-width:1220px){
+  .mast .brand{width:auto;flex:none}
+  .mast{padding-inline:16px;gap:12px}
+  .books a{font-size:13px;padding:6px 8px}
+  .settings .pchoose>span,#help span{display:none}
+  .settings .source select{font-size:12px;padding-left:28px;padding-right:24px}
+  #families .toolbar{padding-inline:10px}
+  #branches button{padding-inline:5px}
+  #families .tools span{display:none}
+}
+@media(max-width:900px){
+  .books a{font-size:13px;padding:6px 9px}
+  .mast{flex-wrap:wrap;gap:10px;padding-block:10px}
+  .mast .settings{margin:auto;order:4;flex:1 0 100%;justify-content:space-between}
+  .mast #help{margin-left:auto}
+  #families{display:block}
+  #families[hidden]{display:none}
+  #familyShelf{border:0;border-bottom:1px solid var(--edge);padding:12px var(--pad)}
+  #familyShelf h2,.study{display:none}
+  #plans{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0}
+  #plans button{padding:6px;min-height:44px;display:grid;gap:2px;font-size:13px;justify-content:center;text-align:center}
+  #plans button b{font-size:12px}
+  #extension{padding:8px 4px 0;margin-top:8px;display:flex;align-items:center;gap:15px}
+  #extension label{gap:10px;flex:none}
+  #extension input{margin:0}
+}
+@media(max-width:680px){
+  .books{order:3;flex:1 0 100%}
+  .books a{flex:1;text-align:center}
+  #plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #plans button{font-size:12px;min-height:43px;line-height:1.25}
+  #familyTitle{font-size:13px;flex:1}
+  #familyEquation{font-size:24px;margin:6px 0 10px}
+  #familyStats{grid-template-columns:1fr 1.25fr;gap:7px 0;margin-bottom:12px}
+  #familyStats>div:nth-child(odd){padding:0;border:0}
+  #familyStats span,#families .link,#focusRule,#spectrumText{font-size:12px}
+  #familyStats b{font-size:18px}
+  #symbolDetail{flex-wrap:wrap;padding:10px 12px;gap:7px}
+  #focusExpr{font-size:16px}
+  #branches{width:100%;justify-content:space-between}
+  #branches button{padding:0 3px;flex:auto;font-size:12px}
+  #families .toolbar{justify-content:flex-end;gap:0}
+  #families .tools button{width:auto;padding-inline:6px;font-size:11px}
+  #families .tools span{display:inline}
+  .distHead h3{font-size:13px}
+  #spectrum{gap:1px}
+  #spectrum small{font-size:10px}
+  #fold{font-size:13px;min-height:32px}
+  #families .tools button{padding-inline:4px}
+  #families .tools .icon{width:14px}
+  #treeScroll{margin:0 0 5px}
+}
+@media(max-width:370px){
+  #families .tools button{font-size:10px;gap:3px}
+  #familyStats span{font-size:11px}
+}

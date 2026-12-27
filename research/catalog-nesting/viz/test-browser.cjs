@@ -311,6 +311,61 @@ async function phone(page) {
   await checkWidth();
 }
 
+async function families(page) {
+  const checkSize=async(leaves,ways)=>{
+    assert.equal(await page.locator("#symbolTree [data-id]").count(),1+4*(leaves-1)/3);
+    const stats=await page.locator("#familyStats b").allTextContents();
+    assert.equal(stats[0],String(leaves));
+    if(ways)assert.equal(stats[2],ways);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
+      document.getElementById("treeScroll").scrollWidth<=document.getElementById("treeScroll").clientWidth));
+  };
+  await page.goto(url+"#families");
+  await page.reload(); // Direct entry, independent of the previous catalog example.
+  await page.waitForSelector("#symbolTree [data-id]");
+  await checkSize(88,"1");
+  await page.click('#symbolTree [data-id="r1"]');
+  await page.click("#fold");
+  await checkSize(73);
+  await page.click("#familyUndo");
+  await checkSize(88);
+  await page.click('[data-size="17"]');
+  await checkSize(52,"806,676");
+  await page.click("#countMath");
+  assert.match(await page.textContent("#content"),/5,679,496/);
+  await page.click("#close");
+  await page.click("#familyCollapse");
+  await checkSize(4);
+  await page.click("#familyFull");
+  await page.click("#branches button:last-child");
+  assert.equal(await page.locator("#symbolTree [data-id]").count(),85);
+  await page.click("#enlarge");
+  await page.click("#enlarge");
+  await page.click("#branches button:first-child");
+  await checkSize(88);
+  for(const [key,n] of [["extended",88],["original",16],["lift",100],["single",16]]) {
+    await page.click('[data-plan="'+key+'"]');
+    await checkSize(n);
+    await page.click("#evidence");
+    await page.click("#replay");
+    await page.waitForFunction(()=>document.querySelector("#proofLog").textContent.startsWith("Finite checks passed"));
+    await page.click("#close");
+  }
+  await page.locator("#extra").press("End");
+  await checkSize(76);
+  await page.locator("#extra").press("Home");
+  await checkSize(4);
+  await page.click('a[href="#catalog"]');
+  await node(page,"r1").click();
+  await tree(page,4,5463,7,2);
+  await page.click('a[href="#families"]');
+  await page.waitForSelector("#symbolTree");
+  await checkSize(4);
+  await page.click('a[href="#catalog"]');
+  await page.waitForSelector("#catalog");
+  await tree(page,4,5463,7,2);
+}
+
 async function run() {
   const browser = useWebKit ? await webkit.launch({executablePath:process.env.WEBKIT_PATH}) : await chromium.launch(
     process.env.CHROME_PATH ? {executablePath: process.env.CHROME_PATH} : {channel: "chrome"});
@@ -328,6 +383,7 @@ async function run() {
       page.on("requestfailed", req => errors.push(`Failed to load ${req.url()}`));
       await page.goto(url);
       await test(page);
+      await families(page);
       assert.deepEqual(errors, []);
       await context.close();
       console.log(`Passed offline ${useWebKit ? "WebKit" : "Chrome"} ${test.name} (${width} × ${height})`);

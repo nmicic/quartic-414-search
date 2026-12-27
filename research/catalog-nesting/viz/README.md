@@ -1,11 +1,27 @@
 # Power splits
 
+[Open the catalog](https://nmicic.github.io/quartic-414-search/research/catalog-nesting/viz/index.html) · [Open symbolic families](https://nmicic.github.io/quartic-414-search/research/catalog-nesting/viz/index.html#families)
+
 This is a companion to the [positive nesting census](../README.md).
 The default 20M view also allows zero terms and includes scaled identities.
 
 Open [index.html](index.html) from a local checkout in a modern browser. Keep it with
-`style.css`, `snapshots.js`, `model.js`, `diagram.js` and `app.js`. Those six
-files work offline without a server, installation or internet connection.
+the CSS and JavaScript files from this directory. Both views work offline
+without a server, installation or internet connection.
+
+## Symbolic families
+
+The second tab uses the signed 9/7 seed to specify families of positive
+integer trees. The root is fixed within a construction. For example, the
+seven-prime tree has 88 leaves. Collapse a branch, or choose a bar in the
+distribution to see a tree with that many leaves. The calculation counts
+all stopping choices for that size, not just the one shown. Branch views
+change the diagram; the counts still describe the whole tree.
+
+**Certificate** replays the finite checks. The [mathematical note](../FAMILIES.md)
+gives the argument for infinitely many targets and higher prime powers.
+The unbounded constructions use a display limit of 24 extra splits.
+Neither the symbolic calculations nor their counts enter the catalog view.
 
 ## Try it
 
@@ -79,6 +95,7 @@ regenerates `snapshots.js`. The round-trip test also rebuilds the data.
 python3 -B bundle.py --check
 python3 -B test_bundle.py
 node test-model.cjs
+node test-families.cjs
 ~~~
 
 The optional browser tests require Node with `playwright-core` available.

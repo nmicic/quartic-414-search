@@ -5,8 +5,8 @@ balance-gap records always rise by one for four nonnegative $p$-th powers,
 for every integer $p\ge4$. **This page concerns $p=4$ only.** Acceptance
 into the problem catalog is not a solution.
 
-[Original problem and cubic counterexample](https://github.com/nmicic/four-square-balance/tree/v1.0.0/problems/four-like-powers-balance-record-jumps)
-· [Archived note](https://doi.org/10.5281/zenodo.25310434)
+[Current problem, evidence and cubic counterexample](https://github.com/nmicic/four-square-balance/tree/main/problems/four-like-powers-balance-record-jumps)
+· [Original note (v1.0.0, Zenodo)](https://doi.org/10.5281/zenodo.25310434)
 · [Interactive introduction](https://nmicic.github.io/four-square-balance/problems/four-like-powers-balance-record-jumps/viz/index.html)
 
 ## Result through root 20,000,000
